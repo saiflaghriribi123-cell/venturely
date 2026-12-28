@@ -1,0 +1,10 @@
+{
+  "name": "venturely",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Live crypto market dashboard with watchlists, candlestick charts, and public Binance data.",
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "preview": "python3 -m http.server 4173"
+  }
+}
