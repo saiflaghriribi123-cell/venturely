@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Venturely — Live crypto markets</title>
+    <meta
+      name="description"
+      content="Venturely is a live crypto market dashboard with real-time prices, watchlists, and interactive charts powered by public Binance market data."
+    />
+    <meta name="theme-color" content="#07090c" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:title" content="Venturely — Live crypto markets" />
+    <meta
+      property="og:description"
+      content="Track live crypto prices, build a watchlist, and inspect candlestick charts in a fast, accessible market dashboard."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Sora:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#markets">Skip to markets</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="logo" href="#top" aria-label="Venturely home">
+          <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#171c24" />
+            <path d="M7.2 8.5h5.1L16 20.4 19.7 8.5h5.1L18.2 24h-4.4L7.2 8.5Z" fill="#e8c547" />
+            <circle cx="24.2" cy="9.2" r="2" fill="#3dd68c" />
+          </svg>
+          <span>Venture<strong>ly</strong></span>
+        </a>
+
+        <nav class="nav" id="site-nav" aria-label="Primary">
+          <a href="#markets">Markets</a>
+          <a href="#markets" data-open-tab="favs">Watchlist</a>
+          <a href="#about">About</a>
+        </nav>
+
+        <div class="header-actions">
+          <p class="status warn" id="status" role="status" aria-live="polite">
+            <i aria-hidden="true"></i>
+            <span id="status-text">Connecting…</span>
+          </p>
+          <button
+            class="menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav"
+          >
+            <span class="sr-only">Menu</span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track" id="ticker-track"></div>
+    </div>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="eyebrow">Live market terminal</p>
+            <h1 id="hero-title">Markets, <span class="grad">in motion.</span></h1>
+            <p class="lead">
+              Venturely streams public crypto prices, keeps a local watchlist, and opens a
+              candlestick view for every pair — no account required.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#markets">Explore markets</a>
+              <a class="btn btn-ghost" href="#about">How it works</a>
+            </div>
+          </div>
+          <aside class="hero-panel" aria-label="Market snapshot">
+            <p class="panel-kicker">Session pulse</p>
+            <p class="panel-title" id="pulse-title">Waiting for the first ticks</p>
+            <dl class="pulse-grid">
+              <div>
+                <dt>Advancing</dt>
+                <dd id="pulse-up">—</dd>
+              </div>
+              <div>
+                <dt>Declining</dt>
+                <dd id="pulse-down">—</dd>
+              </div>
+              <div>
+                <dt>Updated</dt>
+                <dd id="pulse-time">—</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <div class="wrap stat-cards" id="stat-cards">
+          <article class="stat">
+            <small>Bitcoin</small>
+            <strong id="s-btc">—</strong>
+            <span id="s-btc-c" class="muted">24h</span>
+          </article>
+          <article class="stat">
+            <small>Ethereum</small>
+            <strong id="s-eth">—</strong>
+            <span id="s-eth-c" class="muted">24h</span>
+          </article>
+          <article class="stat">
+            <small>Top gainer</small>
+            <strong id="s-gain">—</strong>
+            <span id="s-gain-c" class="muted">24h</span>
+          </article>
+          <article class="stat">
+            <small>Volume leader</small>
+            <strong id="s-vol">—</strong>
+            <span id="s-vol-c" class="muted">Quote volume</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="markets" aria-labelledby="markets-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">USDT pairs</p>
+              <h2 id="markets-title">Live markets</h2>
+            </div>
+            <p class="section-note" id="source-note">Public Binance market data</p>
+          </div>
+
+          <div class="toolbar">
+            <div class="tabs" id="tabs" role="tablist" aria-label="Market filters">
+              <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="all">
+                All
+              </button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-tab="gainers">
+                Best 24h
+              </button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-tab="losers">
+                Worst 24h
+              </button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-tab="favs" id="watchlist">
+                Watchlist
+              </button>
+            </div>
+            <label class="search">
+              <span class="sr-only">Search coins</span>
+              <input
+                id="search"
+                type="search"
+                placeholder="Search BTC, Solana…"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </label>
+          </div>
+
+          <div class="table-wrap" id="table-wrap">
+            <table>
+              <caption class="sr-only">
+                Live cryptocurrency prices quoted in USDT
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col"><span class="sr-only">Watchlist</span></th>
+                  <th scope="col">
+                    <button class="sort" type="button" data-sort="name">Pair</button>
+                  </th>
+                  <th scope="col" class="r">
+                    <button class="sort" type="button" data-sort="price">Price</button>
+                  </th>
+                  <th scope="col" class="r">
+                    <button class="sort" type="button" data-sort="change">24h</button>
+                  </th>
+                  <th scope="col" class="r hide-m">
+                    <button class="sort" type="button" data-sort="high">High</button>
+                  </th>
+                  <th scope="col" class="r hide-m">
+                    <button class="sort" type="button" data-sort="low">Low</button>
+                  </th>
+                  <th scope="col" class="r hide-m">
+                    <button class="sort" type="button" data-sort="vol">Volume</button>
+                  </th>
+                  <th scope="col" class="hide-s">24h trend</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+            <p class="empty" id="empty" hidden>No markets match that filter.</p>
+            <div class="skeleton" id="skeleton" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="market-cards" id="market-cards" hidden></div>
+        </div>
+      </section>
+
+      <section class="section about" id="about" aria-labelledby="about-title">
+        <div class="wrap about-grid">
+          <div>
+            <p class="eyebrow">About Venturely</p>
+            <h2 id="about-title">A focused market desk, built in the browser.</h2>
+            <p>
+              Follow the majors in real time, keep a private watchlist, and open a
+              candlestick view when a pair starts moving. No account, no API keys, and
+              nothing stored beyond this device.
+            </p>
+          </div>
+          <ul class="about-list">
+            <li>
+              <strong>Live data</strong>
+              <span>REST snapshots plus a websocket stream, with polling if the socket drops.</span>
+            </li>
+            <li>
+              <strong>Local watchlist</strong>
+              <span>Star pairs and keep them in this browser. Nothing is sent to a server.</span>
+            </li>
+            <li>
+              <strong>Chart desk</strong>
+              <span>Open any pair for candlesticks, interval switches, and session stats.</span>
+            </li>
+            <li>
+              <strong>Offline fallback</strong>
+              <span>If the public API is unreachable, a labeled demo feed keeps the UI usable.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>Venturely · Market data for demonstration. Not financial advice.</p>
+        <p>Prices from Binance public APIs. Favorites stay on this device.</p>
+      </div>
+    </footer>
+
+    <dialog id="modal" aria-labelledby="m-title">
+      <button class="close" id="m-close" type="button" aria-label="Close pair details">×</button>
+      <p class="pairtag" id="m-pair">BTC/USDT</p>
+      <div class="modal-head">
+        <h2 id="m-title">Bitcoin</h2>
+        <button class="star modal-star" id="m-fav" type="button" aria-pressed="false">☆</button>
+      </div>
+      <p class="m-price">
+        <strong id="m-price">—</strong>
+        <span id="m-change">—</span>
+      </p>
+      <div class="intervals" id="intervals" role="group" aria-label="Chart interval">
+        <button type="button" data-int="15m">15m</button>
+        <button type="button" class="active" data-int="1h">1h</button>
+        <button type="button" data-int="4h">4h</button>
+        <button type="button" data-int="1d">1d</button>
+      </div>
+      <div class="m-chart">
+        <canvas id="m-chart" width="640" height="240" aria-label="Candlestick chart"></canvas>
+        <p class="chart-empty" id="chart-empty" hidden>Chart data is unavailable.</p>
+      </div>
+      <div class="m-stats" id="m-stats"></div>
+    </dialog>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
